@@ -22,19 +22,19 @@ Numbers go up even when an image does not change, because new CVEs are published
 against old software every week. The *Change* column says which of the two it
 was: *same image* means the advisory data grew, *image rebuilt* means the image did.
 
-## Latest scan: 2026-11-20
+## Latest scan: 2026-12-04
 
-Syft 1.55.0, Grype 0.121.0, advisory data built 2026-11-20T06:21:00Z.
+Syft 1.55.0, Grype 0.121.0, advisory data built 2026-12-03T06:27:31Z.
 
 | Image | Base OS | Critical | High | Medium | Low | Negligible | Unknown | Total | Change |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `typo3:3.3.0` | `debian 11.11` | 80 | 195 | 248 | 20 | 109 | 1 | **653** | ±0, image rebuilt |
-| `typo3:3.8.1` | `debian 9.6` | 63 | 184 | 150 | 90 | 289 | 1 | **777** | ±0, image rebuilt |
+| `typo3:3.3.0` | `debian 11.11` | 80 | 195 | 248 | 20 | 109 | 1 | **653** | ±0, same image |
+| `typo3:3.8.1` | `debian 9.6` | 63 | 184 | 150 | 90 | 289 | 1 | **777** | ±0, same image |
 | `typo3:4.0.13` | `debian 9.6` | 63 | 183 | 142 | 89 | 289 | 1 | **767** | ±0, image rebuilt |
 | `typo3:4.5.40` | `debian 9.6` | 61 | 168 | 113 | 88 | 289 | 1 | **720** | ±0, image rebuilt |
 | `typo3:6.2.31` | `debian 9.6` | 60 | 168 | 116 | 87 | 289 | 1 | **721** | ±0, image rebuilt |
-| `mysql:5.5` | `debian 9.9` | 19 | 77 | 442 | 77 | 42 | 0 | **657** | +43, same image |
-| `nginx:1.27.5` | `alpine 3.21.3` | 28 | 96 | 72 | 13 | 0 | 1 | **210** | +9, same image |
+| `mysql:5.5` | `debian 9.9` | 19 | 77 | 442 | 77 | 42 | 0 | **657** | ±0, same image |
+| `nginx:1.27.5` | `alpine 3.21.3` | 22 | 100 | 73 | 16 | 0 | 1 | **212** | +2, same image |
 
 ## By package type
 
@@ -62,7 +62,7 @@ official images. `declared` is a component listed by hand, as described below.
 | `typo3:6.2.31` | `declared` | 0 | 3 | 8 | 0 | 0 | 0 | **11** |
 | `mysql:5.5` | `binary` | 5 | 22 | 416 | 58 | 0 | 0 | **501** |
 | `mysql:5.5` | `deb` | 14 | 55 | 26 | 19 | 42 | 0 | **156** |
-| `nginx:1.27.5` | `apk` | 28 | 96 | 72 | 13 | 0 | 1 | **210** |
+| `nginx:1.27.5` | `apk` | 22 | 100 | 73 | 16 | 0 | 1 | **212** |
 
 ## Trend
 
@@ -70,6 +70,7 @@ Distinct vulnerabilities per image at each scan, newest first. Critical ones are
 
 | Scan | `typo3:3.3.0` | `typo3:3.8.1` | `typo3:4.0.13` | `typo3:4.5.40` | `typo3:6.2.31` | `mysql:5.5` | `nginx:1.27.5` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-04 | 653 (80) | 777 (63) | 767 (63) | 720 (61) | 721 (60) | 657 (19) | 212 (22) |
 | 2026-11-20 | 653 (80) | 777 (63) | 767 (63) | 720 (61) | 721 (60) | 657 (19) | 210 (28) |
 | 2026-11-08 | 653 (80) | 777 (63) | 767 (63) | 720 (61) | 721 (60) | 614 (19) | 201 (23) |
 | 2026-11-07 | 653 (80) | 777 (63) | 767 (63) | 720 (61) | 721 (60) | 614 (19) | 201 (23) |
@@ -200,14 +201,14 @@ Programs found by their version string are grouped by product, so `php-cli` and
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `curl` | `apk` | 11 | 30 | 16 | 1 | 0 | 0 | **58** |
 | `openssl` | `apk` | 6 | 17 | 14 | 5 | 0 | 0 | **42** |
-| `expat` | `apk` | 0 | 15 | 16 | 1 | 0 | 0 | **32** |
-| `nginx` | `apk` | 6 | 4 | 6 | 0 | 0 | 0 | **16** |
+| `expat` | `apk` | 0 | 15 | 19 | 1 | 0 | 0 | **35** |
+| `libxml2` | `apk` | 2 | 12 | 3 | 4 | 0 | 0 | **21** |
 | `libpng` | `apk` | 0 | 8 | 4 | 0 | 0 | 1 | **13** |
 | `tiff` | `apk` | 0 | 4 | 2 | 3 | 0 | 0 | **9** |
-| `libxml2` | `apk` | 2 | 5 | 0 | 1 | 0 | 0 | **8** |
 | `pcre2` | `apk` | 0 | 4 | 3 | 0 | 0 | 0 | **7** |
 | `libxslt` | `apk` | 0 | 3 | 1 | 0 | 0 | 0 | **4** |
 | `c-ares` | `apk` | 0 | 2 | 2 | 0 | 0 | 0 | **4** |
+| `busybox` | `apk` | 0 | 1 | 1 | 2 | 0 | 0 | **4** |
 
 ## How far to trust these numbers
 
