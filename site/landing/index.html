@@ -101,11 +101,13 @@
       </section>
       <section class="manual" aria-labelledby="docker">
         <h2 id="docker">Run it with Docker</h2>
-        <p>Run any of them yourself with Docker Compose 2.23.1 or newer.</p>
-<pre>curl -fsSL -o typo3-3.3.yaml \
-  https://raw.githubusercontent.com/\
-  mteu/typo3-throwback/main/3.3/compose.yaml
-docker compose -f typo3-3.3.yaml up -d</pre>
+        <p>Run any of them yourself with Docker Compose 2.23+.</p>
+<div class="snippet">
+<pre id="cmd">curl -fsSL -o typo3-<span class="k">3.3</span>.yaml \
+  https://raw.githubusercontent.com/mteu/typo3-throwback/main/<span class="k">3.3</span>/compose.yaml
+docker compose -f typo3-<span class="k">3.3</span>.yaml up -d</pre>
+<button type="button" class="copy" id="copy" hidden>Copy</button>
+</div>
         <p><a href="docs/docker/">Read the Docker guide</a></p>
       </section>
     </div>
@@ -124,6 +126,9 @@ docker compose -f typo3-3.3.yaml up -d</pre>
   var fact = document.getElementById('fact');
   var browse = document.getElementById('browse');
   var dock = document.getElementById('dock');
+  var cmd = document.getElementById('cmd');
+  var copy = document.getElementById('copy');
+  var branches = Array.prototype.slice.call(document.querySelectorAll('.manual .k'));
 
   function select(i) {
     var d = disks[i].dataset;
@@ -133,7 +138,36 @@ docker compose -f typo3-3.3.yaml up -d</pre>
     fact.textContent = d.fact;
     browse.href = d.k + '/';
     dock.href = 'docs/docker/' + d.k + '/';
+    branches.forEach(function (b) { b.textContent = d.k; });
   }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text); }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+
+  var resetTimer;
+  function flash(label) {
+    copy.textContent = label;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () { copy.textContent = 'Copy'; }, 1800);
+  }
+
+  copy.hidden = false;
+  copy.addEventListener('click', function () {
+    copyText(cmd.textContent).then(function () { flash('Copied'); }, function () { flash('Copy failed'); });
+  });
 
   disks.forEach(function (disk, i) {
     disk.addEventListener('click', function () { select(i); });

@@ -194,6 +194,11 @@ img { display: block; max-width: 100%; }
 .note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 24px; margin-left: -45px; background: rgba(240, 230, 170, .85); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transform: rotate(-2deg); }
 .manual { padding: 24px; color: var(--ink); background: var(--beige); box-shadow: 0 8px 14px rgba(0, 0, 0, .35); transform: rotate(-1deg); }
 .manual pre { margin: 0 0 12px; padding: 12px 14px; overflow-x: auto; border-radius: 3px; font: 13px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #7dff9b; background: #111; }
+.snippet { position: relative; margin: 0 0 12px; }
+.snippet pre { margin: 0; padding-right: 76px; }
+.copy { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border: 1px solid #7dff9b; border-radius: 3px; font: 12px/1.4 var(--mono); color: #7dff9b; background: #111; cursor: pointer; }
+.copy:hover { color: #111; background: #7dff9b; }
+.copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .manual a { color: #9a4a00; }
 
 footer { margin-top: 48px; font-size: 14px; color: var(--on-mat-muted); }
