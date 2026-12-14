@@ -52,11 +52,13 @@ self.addEventListener('fetch', event => {
   event.respondWith(relay(event.request, url));
 });
 
-// Top-level only: a shell inside a frame refuses to start, so it would
-// never answer.
+// Not in a frame: a shell inside a frame refuses to start, so it would never
+// answer. A shell in a tab that another page opened, with window.opener set,
+// is "auxiliary" rather than "top-level" in Firefox, as the Clients spec has
+// it, and runs PHP all the same.
 async function shells() {
   const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-  return windows.filter(client => client.frameType === 'top-level' && shellPaths.includes(new URL(client.url).pathname));
+  return windows.filter(client => client.frameType !== 'nested' && shellPaths.includes(new URL(client.url).pathname));
 }
 
 // Asks every shell; the one that holds the PHP lock answers, the others
