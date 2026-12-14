@@ -1,273 +1,86 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>typo3-throwback: a museum of TYPO3</title>
+  <title>typo3-throwback: Preserving really old but original TYPO3 versions</title>
   <meta name="description" content="A trip down memory lane: run five real TYPO3 releases from 2002 to 2017, preserved so they still work.">
   <link rel="icon" href="marks/mark4-orange-2012.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="frames.css">
-  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a class="skip" href="#rooms">Skip to the versions</a>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./">typo3<b>-</b>throwback</a>
-    <nav aria-label="Main">
-      <a href="#doors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg>In your browser</a>
-      <a href="docs/docker/"><svg class="ico fill" viewBox="0 0 640 512" aria-hidden="true"><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>With Docker</a>
-      <a href="docs/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Documentation</a>
-      <a href="https://github.com/mteu/typo3-throwback"><svg class="ico fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="hero">
-      <div>
-        <p class="eyebrow">Run TYPO3 as it was in the past</p>
-        <h1>A trip down <em>memory lane</em>, 2002 to 2017.</h1>
-        <p class="lead">Five real TYPO3 releases, from 3.3 in 2002 to 6.2 in 2017, still run today. Fully containerized. They are not mock-ups. They are the original archives, checksum-verified, on PHP 4.4.9 for 3.3.0 and PHP 5.6 for the rest. Start in 2002 and experience the TYPO3 evolution yourself.</p>
-        <div class="btns">
-          <a class="btn solid" href="#rooms">Walk the exhibits</a>
-          <a class="btn" href="#doors">Run it in your browser</a>
-        </div>
-      </div>
-
-      <figure class="plate-wrap" style="margin:0">
-        <div class="plate" id="plate">
-          <canvas id="morph" width="512" height="512" aria-hidden="true"></canvas>
-          <img src="marks/mark1-blue-2002.png" alt="The blue TYPO3 mark of 2002" data-year="2002" data-name="Blue soul" class="on">
-          <img src="marks/mark2-sheets-2003.png" alt="Three overlapping sheets in green, blue and orange" data-year="2003" data-name="Three sheets">
-          <img src="marks/mark3-orange-green-4x.png" alt="The orange and green TYPO3 mark" data-year="2005" data-name="Orange and green">
-          <img src="marks/mark4-orange-2012.png" alt="The orange TYPO3 mark" data-year="2012" data-name="Orange">
-        </div>
-        <figcaption>
-          <div class="label" id="label" aria-live="off"></div>
-          <ol class="ticks" id="ticks" aria-label="Choose a mark"></ol>
-        </figcaption>
-      </figure>
-    </div>
-
-    <section id="rooms">
-      <ol class="rooms">
-        <li class="room">
-          <h3><img src="marks/mark1-blue-2002.png" alt=""> TYPO3 3.3.0 <small>2002-06-03</small></h3>
-          <figure class="shown">
-          <div class="bw ie6c" role="img" aria-label="Internet Explorer 6 window, showing the TYPO3 3.3.0 backend right after login: the module menu on the left and the description of the available modules">
+<body><a class="skip" href="#disks">Skip to the versions</a>
+<div class="mat"><main>
+<header><a class="brand" href="./">typo3<i>-</i>throwback</a><nav aria-label="Main"><a href="#disks">in your browser</a><a href="docs/docker/">with Docker</a><a href="docs/">docs</a><a href="https://github.com/mteu/typo3-throwback">github</a></nav></header>
+<div class="desk"><div>
+<div class="crt"><div class="bezel"><div class="screen" id="screen"><div class="bw on ie6c" role="img" aria-label="Internet Explorer 6 window, showing the TYPO3 3.3.0 backend right after login: the module menu on the left and the description of the available modules">
             <div class="tb"><span class="clip">TYPO3 3.3.0 Backend - Microsoft Internet Explorer</span><span class="cap"><i>_</i><i>&#9633;</i><i>x</i></span></div>
             <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span></div>
             <div class="tools"><span>Back</span><span>Forward</span><span>Stop</span><span class="hide-sm">Refresh</span><span class="hide-sm">Home</span><span class="hide-sm">Search</span></div>
             <div class="addr"><span>Address</span><span class="field clip">http://127.0.0.1:8033/typo3/</span><span>Go</span></div>
-            <div class="pane capture"><img src="captures/3.3.0-backend.png" alt="" width="1024" height="640" loading="lazy"></div>
+            <div class="pane capture"><img src="captures/3.3.0-backend.png" alt="" width="1024" height="640"></div>
             <div class="st"><span>Done</span><span>Internet</span></div>
           </div>
-          </figure>
-          <dl class="facts"><dt>Runs on</dt><dd>PHP 4.4.9, MySQL 5.5</dd><dt>Known for</dt><dd>The oldest publicly available release</dd></dl>
-          <p><a class="pill go" href="3.3/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg>In your browser</a> <a class="pill go" href="docs/docker/3.3/"><svg class="ico fill" viewBox="0 0 640 512" aria-hidden="true"><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>With Docker</a></p>
-        </li>
-        <li class="room">
-          <h3><img src="marks/mark2-sheets-2003.png" alt=""> TYPO3 3.8.1 <small>2005-11-14</small></h3>
-          <figure class="shown">
-          <div class="bw ie6x" role="img" aria-label="Internet Explorer 6 on Windows XP, showing the TYPO3 3.8.1 backend right after login: the module menu on the left, the About modules page and a yellow security warning about the default passwords">
+<div class="bw ie6x" role="img" aria-label="Internet Explorer 6 on Windows XP, showing the TYPO3 3.8.1 backend right after login: the module menu on the left, the About modules page and a yellow security warning about the default passwords">
             <div class="tb"><span class="clip">TYPO3 3.8.1 Backend - Microsoft Internet Explorer</span><span class="cap"><i>_</i><i>&#9633;</i><i>x</i></span></div>
             <div class="body">
               <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span></div>
               <div class="tools"><span>Back</span><span>&nbsp;</span><span class="hide-sm">Stop</span><span class="hide-sm">Refresh</span></div>
               <div class="addr"><span>Address</span><span class="field clip">http://127.0.0.1:8038/typo3/</span><em>Go</em></div>
-              <div class="pane capture"><img src="captures/3.8.1-backend.png" alt="" width="1024" height="640" loading="lazy"></div>
+              <div class="pane capture"><img src="captures/3.8.1-backend.png" alt="" width="1024" height="640"></div>
               <div class="st"><span>Done</span><span>Internet</span></div>
             </div>
           </div>
-          </figure>
-          <dl class="facts"><dt>Runs on</dt><dd>PHP 5.6.40 (PHP4 in Browser), MySQL 5.5</dd><dt>Known for</dt><dd>The last release before 4.0</dd></dl>
-          <p><a class="pill go" href="3.8/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg>In your browser</a> <a class="pill go" href="docs/docker/3.8/"><svg class="ico fill" viewBox="0 0 640 512" aria-hidden="true"><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>With Docker</a></p>
-        </li>
-        <li class="room">
-          <h3><img src="marks/mark3-orange-green-4x.png" alt=""> TYPO3 4.0.13 <small>2009-07-02</small></h3>
-          <figure class="shown">
-          <div class="bw ie7" role="img" aria-label="Internet Explorer 7 on Windows XP, showing the TYPO3 4.0.13 backend right after login: the module menu on the left, the About modules page and a yellow security warning about the default passwords">
+<div class="bw ie7" role="img" aria-label="Internet Explorer 7 on Windows XP, showing the TYPO3 4.0.13 backend right after login: the module menu on the left, the About modules page and a yellow security warning about the default passwords">
             <div class="tb"><span class="clip">TYPO3 4.0.13 Backend - Windows Internet Explorer</span><span class="cap"><i>_</i><i>&#9633;</i><i>x</i></span></div>
             <div class="body">
               <div class="nav"><span class="orb"></span><span class="orb"></span><span class="field clip">http://127.0.0.1:8040/typo3/</span><span class="search clip hide-sm">Live Search</span></div>
               <div class="tabs"><span class="star">&#9733;</span><span class="tab clip">TYPO3 4.0.13 Backend</span></div>
-              <div class="pane capture"><img src="captures/4.0.13-backend.png" alt="" width="1024" height="640" loading="lazy"></div>
+              <div class="pane capture"><img src="captures/4.0.13-backend.png" alt="" width="1024" height="640"></div>
               <div class="st"><span>Done</span><span>Internet</span><span class="hide-sm">100%</span></div>
             </div>
           </div>
-          </figure>
-          <dl class="facts"><dt>Runs on</dt><dd>PHP 5.6.40 (PHP4 in Browser), MySQL 5.5</dd><dt>Known for</dt><dd>The only 4.0 release the feed lists</dd></dl>
-          <p><a class="pill go" href="4.0/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg>In your browser</a> <a class="pill go" href="docs/docker/4.0/"><svg class="ico fill" viewBox="0 0 640 512" aria-hidden="true"><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>With Docker</a></p>
-        </li>
-        <li class="room">
-          <h3><img src="marks/mark4-orange-2012.png" alt=""> TYPO3 4.5.40 <small>2015-02-19</small></h3>
-          <figure class="shown">
-          <div class="bw chr chr40" role="img" aria-label="Chrome 40 on Windows 7, showing the TYPO3 4.5.40 backend right after login: the module menu on the left, the About modules page and a red notice about the default passwords">
+<div class="bw chr chr40" role="img" aria-label="Chrome 40 on Windows 7, showing the TYPO3 4.5.40 backend right after login: the module menu on the left, the About modules page and a red notice about the default passwords">
             <div class="strip"><span class="tab"><span class="clip">TYPO3 4.5.40 Backend</span><i>x</i></span><span class="newtab"></span><span class="cap"><i>_</i><i>&#9633;</i><i>x</i></span></div>
             <div class="bar"><span class="cb">&larr;</span><span class="cb">&rarr;</span><span class="cb">&#8635;</span><span class="omni"><span class="clip">throwback.mteu.cc/4.5/site/typo3/backend.php</span><span class="star">&#9734;</span></span><span class="menu">&#8801;</span></div>
-            <div class="pane capture"><img src="captures/4.5.40-backend.png" alt="" width="1024" height="640" loading="lazy"></div>
+            <div class="pane capture"><img src="captures/4.5.40-backend.png" alt="" width="1024" height="640"></div>
           </div>
-          </figure>
-          <dl class="facts"><dt>Runs on</dt><dd>PHP 5.6.40, MySQL 5.5</dd><dt>Known for</dt><dd>UTF-8 by default, the first LTS</dd></dl>
-          <p><a class="pill go" href="4.5/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg>In your browser</a> <a class="pill go" href="docs/docker/4.5/"><svg class="ico fill" viewBox="0 0 640 512" aria-hidden="true"><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>With Docker</a></p>
-        </li>
-        <li class="room">
-          <h3><img src="marks/mark4-orange-2012.png" alt=""> TYPO3 6.2.31 <small>2017-04-18</small></h3>
-          <figure class="shown">
-          <div class="bw chr chr57" role="img" aria-label="Chrome 57 on Windows 7, showing the TYPO3 6.2.31 backend: the module menu on the left, scrolled down to Help, and the About Modules page">
+<div class="bw chr chr57" role="img" aria-label="Chrome 57 on Windows 7, showing the TYPO3 6.2.31 backend: the module menu on the left, scrolled down to Help, and the About Modules page">
             <div class="strip"><span class="tab"><span class="clip">TYPO3 6.2.31 Backend</span><i>x</i></span><span class="newtab"></span><span class="cap"><i>_</i><i>&#9633;</i><i>x</i></span></div>
             <div class="bar"><span class="cb">&larr;</span><span class="cb">&rarr;</span><span class="cb">&#8635;</span><span class="omni"><span class="clip">throwback.mteu.cc/6.2/site/typo3/backend.php</span><span class="star">&#9734;</span></span><span class="menu">&#8801;</span></div>
-            <div class="pane capture"><img src="captures/6.2.31-backend.png" alt="" width="1024" height="640" loading="lazy"></div>
-          </div>
-          </figure>
-          <dl class="facts"><dt>Runs on</dt><dd>PHP 5.6.40, MySQL 5.5</dd><dt>Known for</dt><dd>The last public 6.2 LTS</dd></dl>
-          <p><a class="pill go" href="6.2/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg>In your browser</a> <a class="pill go" href="docs/docker/6.2/"><svg class="ico fill" viewBox="0 0 640 512" aria-hidden="true"><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>With Docker</a></p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="doors">
-      <h2>Try it in your browser</h2>
-      <p class="sub" style="margin-bottom:0">Every release runs in your own tab. Nothing to install, nothing runs on a server. <a href="docs/browser/">How it works.</a></p>
-      <ul class="tiles">
-        <li><a class="tile" href="3.3/" aria-label="Open TYPO3 3.3.0 in your browser"><img src="marks/mark1-blue-2002.png" alt=""><b>v3.3.0</b><span class="meta"><span>2002 · PHP 4</span><span class="go">Open →</span></span></a></li>
-        <li><a class="tile" href="3.8/" aria-label="Open TYPO3 3.8.1 in your browser"><img src="marks/mark2-sheets-2003.png" alt=""><b>v3.8.1</b><span class="meta"><span>2005 · PHP 4</span><span class="go">Open →</span></span></a></li>
-        <li><a class="tile" href="4.0/" aria-label="Open TYPO3 4.0.13 in your browser"><img src="marks/mark3-orange-green-4x.png" alt=""><b>v4.0.13</b><span class="meta"><span>2009 · PHP 4</span><span class="go">Open →</span></span></a></li>
-        <li><a class="tile" href="4.5/" aria-label="Open TYPO3 4.5.40 in your browser"><img src="marks/mark4-orange-2012.png" alt=""><b>v4.5.40</b><span class="meta"><span>2015 · PHP 5</span><span class="go">Open →</span></span></a></li>
-        <li><a class="tile" href="6.2/" aria-label="Open TYPO3 6.2.31 in your browser"><img src="marks/mark4-orange-2012.png" alt=""><b>v6.2.31</b><span class="meta"><span>2017 · PHP 5</span><span class="go">Open →</span></span></a></li>
-      </ul>
-    </section>
-
-    <section id="visit">
-      <h2>Or run one yourself</h2>
-      <p class="sub">All five releases run on your own machine, with Docker Compose 2.23.1 or newer and one downloaded file.</p>
-      <pre>curl -fsSL -o typo3-3.3.yaml https://raw.githubusercontent.com/mteu/typo3-throwback/main/3.3/compose.yaml
-docker compose -f typo3-3.3.yaml up -d
-# then open http://127.0.0.1:8033/</pre>
-      <p class="warn">These stacks are insecure by design. They carry years of known, unpatched remote code execution bugs. Keep them on loopback and never expose them. <a href="docs/docker/">Read the documentation.</a></p>
-    </section>
-  </main>
-
-  <footer>
-    <p>Not affiliated with or endorsed by the TYPO3 Association. "TYPO3" is a registered trademark of the TYPO3 Association.</p>
-  </footer>
+            <div class="pane capture"><img src="captures/6.2.31-backend.png" alt="" width="1024" height="640"></div>
+          </div></div></div>
+<div class="under"><span><i class="led" style="margin-left:0"></i></span><span class="knobs"><span></span><span></span></span></div></div><div class="base"></div>
+<div class="bootbar"><a class="tape" id="browse" href="3.3/" target="_blank" rel="noopener">Open in your browser →</a><a class="tape alt" id="dock" href="docs/docker/3.3/">With Docker</a></div>
 </div>
-
+<div class="side"><div class="readout" style="margin:0"><h1>Boot TYPO3 like it's&nbsp;2002</h1><p>Take a trip down memory lane, from the oldest publicly available release in 2002 to 6.2 LTS in 2017. Run them in your browser tab, or boot the original check-sum verified versions on your own machine with Docker.</p></div>
+<div><div class="disks" id="disks" aria-label="Choose a TYPO3 release"><a class="disk v1" href="3.3/" target="_blank" rel="noopener" aria-current='true' data-i="0" data-v="3.3.0" data-k="3.3" data-fact="The oldest publicly available release"><span class="lab"><img src="marks/mark1-blue-2002.png" alt=""><b>3.3.0</b><span>Jun 2002<br>PHP 4.4.9</span></span><span class="open"><span class="m">Double-click<br>to open &#8599;</span><span class="t">Tap again<br>to open &#8599;</span></span></a>
+<a class="disk v2" href="3.8/" target="_blank" rel="noopener"  data-i="1" data-v="3.8.1" data-k="3.8" data-fact="The last release before 4.0"><span class="lab"><img src="marks/mark2-sheets-2003.png" alt=""><b>3.8.1</b><span>Nov 2005<br>PHP 4.4.9</span></span><span class="open"><span class="m">Double-click<br>to open &#8599;</span><span class="t">Tap again<br>to open &#8599;</span></span></a>
+<a class="disk v3" href="4.0/" target="_blank" rel="noopener"  data-i="2" data-v="4.0.13" data-k="4.0" data-fact="The last 4.0 release"><span class="lab"><img src="marks/mark3-orange-green-4x.png" alt=""><b>4.0.13</b><span>Jul 2009<br>PHP 4.4.9</span></span><span class="open"><span class="m">Double-click<br>to open &#8599;</span><span class="t">Tap again<br>to open &#8599;</span></span></a>
+<a class="disk v4" href="4.5/" target="_blank" rel="noopener"  data-i="3" data-v="4.5.40" data-k="4.5" data-fact="UTF-8 by default. The first LTS"><span class="lab"><img src="marks/mark4-orange-2012.png" alt=""><b>4.5.40</b><span>Feb 2015<br>PHP 5.6</span></span><span class="open"><span class="m">Double-click<br>to open &#8599;</span><span class="t">Tap again<br>to open &#8599;</span></span></a>
+<a class="disk v5" href="6.2/" target="_blank" rel="noopener"  data-i="4" data-v="6.2.31" data-k="6.2" data-fact="The last public 6.2 LTS"><span class="lab"><img src="marks/mark4-orange-2012.png" alt=""><b>6.2.31</b><span>Apr 2017<br>PHP 5.6</span></span><span class="open"><span class="m">Double-click<br>to open &#8599;</span><span class="t">Tap again<br>to open &#8599;</span></span></a>
+</div><p class="facts"><span id="fact">The oldest publicly available release.</span><br><em class="hint"><span class="m">Hover a disk to look. Double-click to open it in a new tab.</span><span class="t">Tap a disk to look. Tap it again to open it in a new tab.</span></em></p></div></div></div>
+<div class="below"><div class="note"><b>Heads up!</b>These are insecure on purpose. Old TYPO3, old PHP, years of known holes. Keep them on your own machine. Never put them online.</div>
+  <div class="manual"><h3>If you prefer a real drive</h3><p>Run any of them yourself with Docker Compose 2.23.1 or newer.</p><pre>curl -fsSL -o typo3-3.3.yaml \
+  https://raw.githubusercontent.com/\
+  mteu/typo3-throwback/main/3.3/compose.yaml
+docker compose -f typo3-3.3.yaml up -d</pre><p style="margin-top:10px"><a href="docs/docker/">Read the manual →</a></p></div></div>
+</main>
+<footer><span>Not affiliated with or endorsed by the TYPO3 Association.</span></footer></div>
 <script>
-(function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('#plate img'));
-  var label = document.getElementById('label');
-  var ticks = document.getElementById('ticks');
-  var plate = document.getElementById('plate');
-  var canvas = document.getElementById('morph');
-  var N = imgs.length;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var shown = 0, timer = null;
-
-  imgs.forEach(function (img, n) {
-    var li = document.createElement('li');
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = img.dataset.year;
-    b.addEventListener('click', function () { stop(); goTo(n); });
-    li.appendChild(b); ticks.appendChild(li);
-  });
-
-  function setLabel(n) {
-    if (n === shown && label.firstChild) return;
-    shown = n;
-    var d = imgs[n].dataset;
-    label.innerHTML = '';
-    var s = document.createElement('strong'); s.textContent = d.name + ', ' + d.year;
-    label.appendChild(s);
-    Array.prototype.forEach.call(ticks.querySelectorAll('button'), function (b, k) {
-      if (k === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-    });
-  }
-
-  /* Fallback: the cross-fade. Used until the morph textures have loaded, and for
-     good if they never do. */
-  var engine = { goTo: function (n) {
-    imgs.forEach(function (img, k) { img.classList.toggle('on', k === n); });
-    setLabel(n);
-  } };
-  function goTo(n) { engine.goTo(n); }
-  function next() { goTo((shown + 1) % N); }
-  function start() { if (!still && !timer) timer = setInterval(next, engine.period || 3800); }
-  function stop() { clearInterval(timer); timer = null; }
-  goTo(0); start();
-  plate.addEventListener('mouseenter', stop);
-  plate.addEventListener('mouseleave', start);
-
-  /* The morph. Every mark is a distance field; blending two fields and drawing
-     where the blend is positive gives a shape that slides from one outline to
-     the next. Color is blended alongside. `pos` runs 0..N and wraps, so the
-     last mark flows back into the first. */
-  var SIZE = 512, REACH = 40, STEP_MS = 1700, HOLD_MS = 2300, JUMP_MS = 420;
-  var names = ['0', '1', '2', '3'];
-  var sdf = [], col = [], pending = N * 2;
-
-  function read(src, into, k, withAlpha) {
-    var im = new Image();
-    im.onload = function () {
-      var c = document.createElement('canvas'); c.width = c.height = SIZE;
-      var x = c.getContext('2d', { willReadFrequently: true });
-      x.drawImage(im, 0, 0, SIZE, SIZE);
-      into[k] = x.getImageData(0, 0, SIZE, SIZE).data;
-      if (--pending === 0) ready();
-    };
-    im.src = src;
-  }
-  names.forEach(function (n, k) { read('morph/sdf' + n + '.png', sdf, k); read('morph/col' + n + '.png', col, k); });
-
-  function ready() {
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    var frame = ctx.createImageData(SIZE, SIZE), out = frame.data;
-    var pos = shown, target = shown, speed = 0, last = 0, raf = 0, hold = 0;
-
-    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-    function draw() {
-      var a = Math.floor(pos) % N, b = (a + 1) % N, e = ease(pos - Math.floor(pos));
-      var sa = sdf[a], sb = sdf[b], ca = col[a], cb = col[b], k = REACH / 127;
-      for (var p = 0, q = 0; p < SIZE * SIZE; p++, q += 4) {
-        var da = (sa[q] - 128) * k, db = (sb[q] - 128) * k;
-        var cov = (da + (db - da) * e) + .5;
-        if (cov <= 0) { out[q] = out[q + 1] = out[q + 2] = out[q + 3] = 255; continue; }
-        if (cov > 1) cov = 1;
-        var r = ca[q] + (cb[q] - ca[q]) * e, g = ca[q + 1] + (cb[q + 1] - ca[q + 1]) * e, bl = ca[q + 2] + (cb[q + 2] - ca[q + 2]) * e;
-        out[q] = 255 + (r - 255) * cov; out[q + 1] = 255 + (g - 255) * cov; out[q + 2] = 255 + (bl - 255) * cov; out[q + 3] = 255;
-      }
-      ctx.putImageData(frame, 0, 0);
-      // The label follows whichever mark is nearer, so the words change at the
-      // half-way point of a morph rather than before or after it.
-      setLabel(Math.round(pos) % N);
-    }
-
-    function tick(now) {
-      var dt = last ? Math.min(now - last, 60) : 16; last = now;
-      var dist = (target - pos + N) % N;
-      if (dist < 1e-3) { pos = target; draw(); raf = 0; last = 0; return; }
-      pos = (pos + Math.min(dist, speed * dt)) % N;
-      draw(); raf = requestAnimationFrame(tick);
-    }
-
-    engine.period = STEP_MS + HOLD_MS;
-    engine.goTo = function (n) {
-      if (still) { pos = target = n; draw(); return; }
-      var steps = (n - Math.round(pos) + N) % N || (n === Math.round(pos) ? 0 : N);
-      target = n;
-      // A click scrubs forward through the marks in between, quickly; the
-      // automatic advance takes the slow, deliberate single step.
-      speed = steps > 1 ? 1 / JUMP_MS : 1 / STEP_MS;
-      if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
-    };
-    pos = target = shown; draw();
-    plate.classList.add('morph');
-    if (timer) { stop(); start(); }
-  }
-})();
-</script>
-</body>
-</html>
+const disks=[...document.querySelectorAll('.disk')],wins=[...document.querySelectorAll('#screen .bw')];
+let cur=0;
+function insert(i){cur=i;disks.forEach((d,k)=>k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));wins.forEach((w,k)=>w.classList.toggle('on',k===i));
+const d=disks[i];
+document.getElementById('fact').textContent=d.dataset.fact+'.';document.getElementById('browse').href=d.dataset.k+'/';document.getElementById('dock').href='docs/docker/'+d.dataset.k+'/';}
+disks.forEach((d,i)=>{
+ let kind='mouse';
+ d.addEventListener('pointerdown',e=>{kind=e.pointerType;if(kind!=='mouse')document.documentElement.classList.add('tapped')});
+ d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')insert(i)});
+ d.addEventListener('focus',()=>{if(d.matches(':focus-visible'))insert(i)});
+ d.addEventListener('click',e=>{
+  if(e.detail===0)return;
+  if(kind==='mouse'){e.preventDefault();return}
+  if(cur!==i){e.preventDefault();insert(i)}});
+ d.addEventListener('dblclick',e=>{if(kind==='mouse'){e.preventDefault();window.open(d.href,'_blank','noopener')}});});
+</script></body></html>
